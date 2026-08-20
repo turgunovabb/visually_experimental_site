@@ -40,9 +40,18 @@ updateMotion();
 const menuBtn = document.querySelector('.menu-btn');
 const overlay = document.querySelector('.menu-overlay');
 const closeMenu = document.querySelector('.close-menu');
-menuBtn?.addEventListener('click', () => overlay.classList.add('open'));
-closeMenu?.addEventListener('click', () => overlay.classList.remove('open'));
-overlay?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => overlay.classList.remove('open')));
+menuBtn?.addEventListener('click', () => {
+  overlay.classList.add('open');
+  overlay.setAttribute('aria-hidden', 'false');
+});
+closeMenu?.addEventListener('click', () => {
+  overlay.classList.remove('open');
+  overlay.setAttribute('aria-hidden', 'true');
+});
+overlay?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  overlay.classList.remove('open');
+  overlay.setAttribute('aria-hidden', 'true');
+}));
 
 // Gentle cursor interaction for images/interactive labels.
 const interactive = document.querySelectorAll('.gallery-art, .hero-art, .split-right, .contact-link');
